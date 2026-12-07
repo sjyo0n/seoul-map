@@ -67,7 +67,7 @@ const stage=$('#stage');let S=1;
 function layout(){S=Math.min(innerWidth/1920,innerHeight/1080);
  stage.style.transform='translate('+(innerWidth-1920*S)/2+'px,'+(innerHeight-1080*S)/2+'px) scale('+S+')';}
 addEventListener('resize',()=>{layout();if(mapReady)resizeGL()});layout();
-let view='gallery',curN=1,sel=null,era='all',solo=false,tNow=0,tTgt=0,hover=-1;
+let mapSnap=null,view='gallery',curN=1,sel=null,era='all',solo=false,tNow=0,tTgt=0,hover=-1;
 const hv=new Float32Array(81);
 function setView(v){view=v;document.body.dataset.v=v;const g=document.getElementById('glow');if(g&&v!=='map')g.style.display='none'}
 function decOfT(t){let i=0;for(let k=0;k<5;k++)if(Math.round(t)>=FIRST[k])i=k;return i}
@@ -125,7 +125,7 @@ function sizeDetail(){
  DET.fw=nw*k;DET.fh=nh*k;
  PW.forEach((w,i)=>{const fw=i===i0?DET.fw:720,fh=i===i0?DET.fh:600;w.style.width=fw+'px';w.style.height=fh+'px';w.style.margin=(-fh/2)+'px 0 0 '+(-fw/2)+'px'});
 }
-function showGallery(t){
+function showGallery(t){mapSnap=null;
  setView('gallery');if(t!==undefined&&t!==null)tTgt=t;hover=-1;dpT=0;dsc=1;
  PW.forEach(w=>{w.style.width='720px';w.style.height='600px';w.style.margin='-300px 0 0 -360px'});
 }
@@ -156,8 +156,8 @@ Object.defineProperty(window,'__n',{get:()=>curN});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&view==='detail')back()});
 document.querySelectorAll('.yl').forEach(el=>bindLink(el,()=>onEra(+el.dataset.i)));
 bindLink($('#lkBack'),back);
-bindLink($('#lkMap'),()=>{push();enterMap(curN);viaDet=true});
-bindLink($('#lkImg'),()=>{if(sel)openDetail(sel)});
+bindLink($('#lkMap'),()=>{push();if(mapSnap&&mapSnap.sel===curN&&mapReady){const m=mapSnap;mapSnap=null;setView('map');era=m.era;sel=m.sel;solo=m.solo;hover=-1;resizeGL()}else{mapSnap=null;enterMap(curN)}viaDet=true});
+bindLink($('#lkImg'),()=>{if(sel){mapSnap={era,sel,solo};openDetail(sel)}});
 $('#tgG').addEventListener('click',()=>{hist.length=0;showGallery(view==='detail'?tTgt:0)});
 $('#tgS').addEventListener('click',()=>{hist.length=0;showMap('all',null,false)});
 let mapReady=false,loading=false,gl,cv=$('#cv');
