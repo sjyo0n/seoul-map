@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SEOUL.zip</title>
+<link rel="icon" type="image/png" href="favicon.png">
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#fff;
  font-family:Inter,Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
  -webkit-font-smoothing:antialiased}
+img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}
 #glow{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;mix-blend-mode:screen;display:none;z-index:5;will-change:transform,opacity}
 #cv{position:fixed;left:0;top:0;width:100vw;height:100vh;display:none;touch-action:none;cursor:grab}
 #cv:active{cursor:grabbing}
@@ -165,6 +167,8 @@ function onEra(i){
  else{push();era=DEC[i];solo=false;if(sel&&!isVis(EV[sel-1]))sel=null}
 }
 Object.defineProperty(window,'__n',{get:()=>curN});
+addEventListener('contextmenu',e=>{if(view!=='map'||e.target.tagName==='IMG')e.preventDefault()});
+addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
 addEventListener('keydown',e=>{if(view!=='detail')return;if(e.key==='Escape')back();else if(e.key==='ArrowLeft')stepDetail(-1);else if(e.key==='ArrowRight')stepDetail(1)});
 bindLink($('#arL'),()=>stepDetail(-1));bindLink($('#arR'),()=>stepDetail(1));
 document.querySelectorAll('.yl').forEach(el=>bindLink(el,()=>onEra(+el.dataset.i)));
